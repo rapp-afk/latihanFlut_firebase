@@ -1,17 +1,20 @@
-# latihan_flutfirebase_9
+# Tugas 9 - Firebase Auth & FCM (PHP Backend)
 
-A new Flutter project.
+Aplikasi Flutter (`latihan_flutfirebase_9`) yang menggunakan Firebase Authentication untuk login dan Firebase Cloud Messaging (FCM) untuk menerima notifikasi dari backend web PHP lokal
 
-## Getting Started
+## Biodata
+* **Nama:** Rafa Fathur Rohman
+* **Kelas:** TI24 P SE3 
+* **Program Studi:** Teknik Informatika - Software Engineering
 
-This project is a starting point for a Flutter application.
+## Penjelasan Singkat Tugas
+1. **Login & FCM Token (Flutter):** User login lewat Firebase Auth, lalu aplikasi menampilkan informasi akun dan **FCM Token** perangkat.
+2. **Backend Notifikasi (PHP):** Server PHP lokal (`backend/php/index.php`) membaca `service-account.json` untuk membuat OAuth 2.0 Access Token dan mengirim notifikasi ke FCM HTTP v1 API
+3. **Uji Kirim Notifikasi:** FCM Token dari aplikasi ditempel ke form `http://localhost:8000` dan notifikasi berhasil terkirim dengan respons `Status: 200`.
 
-A few resources to get you started if this is your first Flutter project:
+## Screenshot
+### 1. Login Berhasil & FCM Token
+![Login Berhasil dan FCM Token](screenshots/1.jpeg)
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+### 2. Kirim Notifikasi via Web PHP (`Status: 200`)
+![Kirim Notifikasi via Web PHP](screenshots/2.jpeg)
