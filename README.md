@@ -17,7 +17,7 @@ Aplikasi Flutter (`latihan_flutfirebase_9`) yang menggunakan Firebase Authentica
   <tr>
     <td align="center"><b>1. Web Backend Notifikasi PHP</b></td>
     <td align="center"><b>2. Profile </b></td>
-    <td align="center"><b>3. Notifikasi Terbaca Oleh Masing masing devide</b></td>
+    <td align="center"><b>3. Notifikasi Terbaca Oleh Masing masing device</b></td>
   </tr>
   <tr>
     <td align="center"><img src="screenshots/1.jpeg" width="260" alt=""></td>
