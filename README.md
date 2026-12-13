@@ -16,10 +16,12 @@ Aplikasi Flutter (`latihan_flutfirebase_9`) yang menggunakan Firebase Authentica
 <table>
   <tr>
     <td align="center"><b>1. Web Backend Notifikasi PHP</b></td>
-    <td align="center"><b>2. Profile Dan Notifikasi</b></td>
+    <td align="center"><b>2. Profile </b></td>
+    <td align="center"><b>3. Notifikasi Terbaca Oleh Masing masing devide</b></td>
   </tr>
   <tr>
-    <td align="center"><img src="screenshots/1.jpeg" width="260" alt="Login dan FCM Token"></td>
-    <td align="center"><img src="screenshots/2.jpeg" width="260" alt="Kirim Notifikasi via Web PHP"></td>
+    <td align="center"><img src="screenshots/1.jpeg" width="260" alt=""></td>
+    <td align="center"><img src="screenshots/1.1.jpeg" width="260" alt=""></td>
+    <td align="center"><img src="screenshots/3.jpeg" width="260" alt=""></td>
   </tr>
 </table>
