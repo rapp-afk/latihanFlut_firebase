@@ -145,19 +145,17 @@ class NotificationService {
     _foregroundController.add(message); // [Materi 9]
     final notification = message.notification;
     if (notification == null) return; // contoh: chat_read (data-only)
-
+ 
     // [Materi 10] Pesan dari chat yang SEDANG DIBUKA → tidak perlu pop-up,
     // ruang chat sudah memperbarui dirinya lewat stream di atas.
     final isChat = message.data['type'] == 'chat';
     if (isChat && message.data['chat_id'] == '${ChatRoomScreen.activeChatId}') return;
-
  
     await _localNotif.show(
       // [Materi 10] id sama per chat → notifikasi chat yang sama saling menggantikan
       id: isChat
           ? 100000 + (int.tryParse('${message.data['chat_id']}') ?? 0)
           : notification.hashCode,
-
       title: notification.title,
       body: notification.body,
       notificationDetails: NotificationDetails(
@@ -173,6 +171,7 @@ class NotificationService {
       payload: jsonEncode(_messageToMap(message)),
     );
   }
+
  
   /// Gabungkan title, body, dan data menjadi satu Map.
   static Map<String, dynamic> _messageToMap(RemoteMessage message) {
@@ -184,22 +183,24 @@ class NotificationService {
   }
  
   /// Buka halaman detail notifikasi.
+  /// [Materi 10] Notifikasi chat (type = "chat") membuka RUANG CHAT.
   static void _openDetail(Map<String, dynamic> data) {
     void push() {
-        final Widget page;
+      final Widget page;
       if (data['type'] == 'chat') {
         final chatId = int.parse('${data['chat_id']}');
         if (ChatRoomScreen.activeChatId == chatId) return; // sudah terbuka
-       page = ChatRoomScreen(
+        page = ChatRoomScreen(
           chatId: chatId,
-         title: '${data['chat_title'] ?? data['title']}',
-         avatarSeed: int.tryParse('${data['sender_id']}') ?? chatId,
-       );
+          title: '${data['chat_title'] ?? data['title']}',
+          avatarSeed: int.tryParse('${data['sender_id']}') ?? chatId,
+        );
       } else {
         page = NotificationDetailScreen(data: data);
       }
       navigatorKey.currentState?.push(MaterialPageRoute(builder: (_) => page));
     }
+
  
     // Jika Navigator belum siap (aplikasi baru start), tunggu frame pertama.
     if (navigatorKey.currentState != null) {
